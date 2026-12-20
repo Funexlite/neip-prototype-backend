@@ -5,8 +5,8 @@ import { requireAdmin } from '../auth.js';
 import { parseUpload } from '../parse.js';
 import { importTables } from '../importer.js';
 
-const router = express.Router();
-router.use(requireAdmin);
+const adminRoutes = express.Router();
+adminRoutes.use(requireAdmin);
 
 const upload = multer({
     storage: multer.memoryStorage(),
@@ -17,7 +17,7 @@ const upload = multer({
     },
 });
 
-router.post('/upload', upload.single('file'), async (req, res, next) => {
+adminRoutes.post('/upload', upload.single('file'), async (req, res, next) => {
     try {
         if (!req.file) return res.status(400).json({ error: 'Attach a file in the "file" field.' });
         const tables = await parseUpload(req.file.buffer, req.file.originalname);
@@ -32,7 +32,7 @@ router.post('/upload', upload.single('file'), async (req, res, next) => {
     }
 });
 
-router.get('/uploads', async (_req, res, next) => {
+adminRoutes.get('/uploads', async (_req, res, next) => {
     try {
         const { rows } = await pool.query(
             `SELECT id, filename, dataset_type, rows_imported, uploaded_at
@@ -41,4 +41,4 @@ router.get('/uploads', async (_req, res, next) => {
     } catch (e) { next(e); }
 });
 
-export default router;
+export default adminRoutes;
