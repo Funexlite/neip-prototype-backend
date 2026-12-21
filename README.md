@@ -13,9 +13,7 @@ All data in this prototype is synthetic. Do not present it as official statistic
 
 ```bash
 # from the project root: start the database (applies ../db/schema.sql on first start)
-docker compose up -d
 
-cd backend
 cp .env.example .env     # then edit .env (see below)
 npm install
 npm run seed             # loads ../data/NEIP_developer_test_dataset.xlsx
