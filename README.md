@@ -12,15 +12,15 @@ All data in this prototype is synthetic. Do not present it as official statistic
 ## Setup
 
 ```bash
-# from the project root: start the database (applies ../db/schema.sql on first start)
-
-cp .env.example .env     # then edit .env (see below)
+# from the project root
+cp .env.example .env
 npm install
-npm run seed             # loads ../data/NEIP_developer_test_dataset.xlsx
+npm run migrate          # applies db/schema.sql
+npm run seed             # loads data/NEIP_developer_test_dataset.xlsx
 npm run dev              # http://localhost:4000
 ```
 
-Without Docker, create a database, make sure PostGIS is installed, set `DATABASE_URL`, and run `npm run migrate` instead of starting the container.
+Create a PostgreSQL database, make sure PostGIS is installed, set `DATABASE_URL` in `.env`, and run `npm run migrate`.
 
 ## Environment variables
 
@@ -39,9 +39,9 @@ Restart the server after changing `.env`. `dotenv` reads it only at startup.
 |---|---|
 | `npm start` | Runs the API. |
 | `npm run dev` | Runs the API and restarts on code changes (`node --watch`). |
-| `npm run migrate` | Applies `../db/schema.sql`. Safe to re-run. |
+| `npm run migrate` | Applies `db/schema.sql`. Safe to re-run. |
 | `npm run seed` | Imports the supplied workbook through the same validator and importer as the admin upload. |
-| `npm test` | Runs the validation tests with Node's built-in test runner. They read the workbook in `../data/`, so run `npm install` first. |
+| `npm test` | Runs `node --test test/*.test.js` with Node's built-in test runner. The test suite is currently located in `src/test/`, so update the script or relocate the test to a matching `test/*.test.js` path for it to run. |
 
 ## Project layout
 
@@ -57,7 +57,7 @@ src/
   routes/public.js public read-only endpoints
   routes/admin.js  upload and upload history
 scripts/           migrate.js, seed.js
-test/              validate.test.js
+src/test/          validate.test.js
 ```
 
 ## Public API
